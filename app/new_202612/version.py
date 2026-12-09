@@ -34,7 +34,7 @@ def files(root=ROOT):
     for p in sorted(root.rglob("*")):
         rel = p.relative_to(root).as_posix()
         if p.is_file() and "__pycache__" not in rel and not rel.endswith(".pyc") \
-                and rel != "MANIFEST.json" and not rel.endswith(EXCLUDE_SUFFIX):
+                and rel != "MANIFEST.json" and not rel.startswith(".streamlit/") and not rel.endswith(EXCLUDE_SUFFIX):
             yield rel, p
 
 

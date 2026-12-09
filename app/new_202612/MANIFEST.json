@@ -1,10 +1,9 @@
 {
  "version": "2026-12-09 · harmonisation des signes",
  "fichiers": {
-  ".streamlit/config.toml": "e93c8349f2667b9f",
   "LISEZMOI.md": "8cbdda88987ea860",
   "app.py": "8b3d89203f9098a0",
-  "app.sh": "32717676c1d59cdb",
+  "app.sh": "7e5d3570833a470a",
   "bilan_grid/crf_template.xlsx": "ec266a8d2ca13880",
   "bilan_grid/grid.js": "ba926d75b9ebfa63",
   "bilan_grid/index.html": "39374c0cb8bcb545",
@@ -24,13 +23,12 @@
   "tools/cnrc_import.py": "0c8213c9d15c53a3",
   "tools/crf_mapping.py": "d152ffff08dbe422",
   "ui_theme.py": "e621c49e1a024dee",
-  "version.py": "d069dc8d20dc9e2d"
+  "version.py": "03ca8020ed1fd76a"
  },
  "tailles": {
-  ".streamlit/config.toml": 593,
   "LISEZMOI.md": 18535,
   "app.py": 40602,
-  "app.sh": 742,
+  "app.sh": 1002,
   "bilan_grid/crf_template.xlsx": 27909,
   "bilan_grid/grid.js": 101558,
   "bilan_grid/index.html": 11927,
@@ -50,6 +48,6 @@
   "tools/cnrc_import.py": 13334,
   "tools/crf_mapping.py": 11223,
   "ui_theme.py": 21560,
-  "version.py": 3385
+  "version.py": 3423
  }
 }

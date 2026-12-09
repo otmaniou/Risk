@@ -1,4 +1,4 @@
-# Ya-Risk — configuration Streamlit pour une App Domino (lue automatiquement au lancement)
+# Facultatif : app.sh passe déjà tous ces réglages. Ya-Risk — configuration Streamlit pour une App Domino (lue automatiquement au lancement)
 [server]
 port = 8888                     # port attendu par Domino pour les Apps
 address = "0.0.0.0"
