@@ -24,6 +24,32 @@
   "tools/cnrc_import.py": "0c8213c9d15c53a3",
   "tools/crf_mapping.py": "d152ffff08dbe422",
   "ui_theme.py": "e621c49e1a024dee",
-  "version.py": "080f9d754cfb4a30"
+  "version.py": "8ad75b853b960422"
+ },
+ "tailles": {
+  ".streamlit/config.toml": 593,
+  "LISEZMOI.md": 18535,
+  "app.py": 40602,
+  "app.sh": 742,
+  "bilan_grid/crf_template.xlsx": 27909,
+  "bilan_grid/grid.js": 101558,
+  "bilan_grid/index.html": 11927,
+  "bilan_grid/model_saisie.js": 342232,
+  "bilan_grid/wb_engine.js": 20481,
+  "bilan_view.py": 42263,
+  "fiche_client.py": 35262,
+  "masse.py": 10718,
+  "modules_yr.py": 49443,
+  "notebook/cellule_19_worker_yarisk.py": 29092,
+  "portefeuille.py": 5826,
+  "requirements.txt": 42,
+  "saisie_model.py": 7548,
+  "signes.py": 6763,
+  "tools/CNRC_correspondance_YaRisk.xlsx": 11353,
+  "tools/build_saisie_model.py": 22868,
+  "tools/cnrc_import.py": 13334,
+  "tools/crf_mapping.py": 11223,
+  "ui_theme.py": 21560,
+  "version.py": 3204
  }
 }

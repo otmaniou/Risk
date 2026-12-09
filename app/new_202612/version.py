@@ -12,8 +12,20 @@ ROOT = Path(__file__).resolve().parent
 EXCLUDE_SUFFIX = (".ipynb",)          # le notebook change dès qu'on l'exécute
 
 
+TEXT_SUFFIX = (".py", ".js", ".html", ".md", ".json", ".toml", ".txt", ".sh", ".css")
+
+
+def _bytes(p):
+    """Contenu normalisé : les fins de ligne Windows (CRLF) et le BOM sont ignorés,
+    car une copie via Windows / navigateur les modifie sans changer le code."""
+    b = p.read_bytes()
+    if p.suffix.lower() in TEXT_SUFFIX:
+        b = b.lstrip(b"\xef\xbb\xbf").replace(b"\r\n", b"\n")
+    return b
+
+
 def _sha(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+    return hashlib.sha256(_bytes(p)).hexdigest()[:16]
 
 
 def files(root=ROOT):
@@ -25,7 +37,8 @@ def files(root=ROOT):
 
 
 def build(root=ROOT):
-    m = {"version": VERSION, "fichiers": {rel: _sha(p) for rel, p in files(root)}}
+    m = {"version": VERSION, "fichiers": {rel: _sha(p) for rel, p in files(root)},
+         "tailles": {rel: len(_bytes(p)) for rel, p in files(root)}}
     (root / "MANIFEST.json").write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding="utf-8")
     return m
 
@@ -37,12 +50,14 @@ def check(root=ROOT):
     except Exception:
         return {"version": VERSION, "ok": False, "a_jour": [], "differents": [], "manquants": ["MANIFEST.json"]}
     a_jour, diff, manq = [], [], []
+    tailles = m.get("tailles", {})
     for rel, h in m.get("fichiers", {}).items():
         p = root / rel
         if not p.exists():
             manq.append(rel)
         elif _sha(p) != h:
-            diff.append(rel)
+            t = tailles.get(rel)
+            diff.append(rel if t is None else f"{rel}  (taille {len(_bytes(p))} au lieu de {t})")
         else:
             a_jour.append(rel)
     if m.get("version") != VERSION and "version.py" not in diff:
@@ -54,6 +69,7 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--build"]:
         print("MANIFEST.json écrit :", len(build()["fichiers"]), "fichiers"); sys.exit(0)
     r = check()
+    print(f"Dossier contrôlé : {ROOT}")
     print(f"YaRisk version attendue : {r['version']}")
     print(f"  ✓ à jour   : {len(r['a_jour'])} fichier(s)")
     for f in r["differents"]:
