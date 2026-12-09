@@ -258,6 +258,9 @@ def parse_amount(v):
     s = str(v).strip().replace(" ", " ").replace(" ", " ")
     if not s or s.lower() in {"null", "none", "-", "—"}:
         return None
+    s = s.replace("\u2212", "-").replace("\u2013", "-").replace("\u2014", "-")   # signes moins typographiques (− – —)
+    if s.endswith("-") and len(s) > 1:                       # « 200- » : moins en suffixe
+        s = "-" + s[:-1]
     neg = s.startswith("(") and s.endswith(")")
     s = s.strip("()").replace(" ", "").replace("DZD", "").replace("DA", "")
     if "," in s and "." not in s and len(s.rsplit(",", 1)[-1]) <= 2:
