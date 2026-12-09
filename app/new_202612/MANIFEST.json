@@ -24,7 +24,7 @@
   "tools/cnrc_import.py": "0c8213c9d15c53a3",
   "tools/crf_mapping.py": "d152ffff08dbe422",
   "ui_theme.py": "e621c49e1a024dee",
-  "version.py": "8ad75b853b960422"
+  "version.py": "d069dc8d20dc9e2d"
  },
  "tailles": {
   ".streamlit/config.toml": 593,
@@ -50,6 +50,6 @@
   "tools/cnrc_import.py": 13334,
   "tools/crf_mapping.py": 11223,
   "ui_theme.py": 21560,
-  "version.py": 3204
+  "version.py": 3385
  }
 }

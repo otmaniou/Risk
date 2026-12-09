@@ -20,7 +20,9 @@ def _bytes(p):
     car une copie via Windows / navigateur les modifie sans changer le code."""
     b = p.read_bytes()
     if p.suffix.lower() in TEXT_SUFFIX:
-        b = b.lstrip(b"\xef\xbb\xbf").replace(b"\r\n", b"\n")
+        b = b.lstrip(b"\xef\xbb\xbf").replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        # copier-coller : espaces en fin de ligne et dernière ligne vide ignorés
+        b = b"\n".join(l.rstrip() for l in b.split(b"\n")).rstrip() + b"\n"
     return b
 
 
