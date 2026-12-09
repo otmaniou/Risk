@@ -1,0 +1,29 @@
+{
+ "version": "2026-12-09 · harmonisation des signes",
+ "fichiers": {
+  ".streamlit/config.toml": "e93c8349f2667b9f",
+  "LISEZMOI.md": "8cbdda88987ea860",
+  "app.py": "8b3d89203f9098a0",
+  "app.sh": "32717676c1d59cdb",
+  "bilan_grid/crf_template.xlsx": "ec266a8d2ca13880",
+  "bilan_grid/grid.js": "ba926d75b9ebfa63",
+  "bilan_grid/index.html": "39374c0cb8bcb545",
+  "bilan_grid/model_saisie.js": "50896cdbb1ee6005",
+  "bilan_grid/wb_engine.js": "ba4bb436eda85893",
+  "bilan_view.py": "c2bde6bf85d8c4ca",
+  "fiche_client.py": "659b4b552fe8d091",
+  "masse.py": "97db62f76b4467e6",
+  "modules_yr.py": "3e5e57f1caef874f",
+  "notebook/cellule_19_worker_yarisk.py": "749ba88c7027d35b",
+  "portefeuille.py": "d9b9b390973dbecb",
+  "requirements.txt": "dfa46baba46bfc00",
+  "saisie_model.py": "46ce0a866c1b4a9b",
+  "signes.py": "a4cfaeb2fa02f33b",
+  "tools/CNRC_correspondance_YaRisk.xlsx": "906429a67bd4c571",
+  "tools/build_saisie_model.py": "1daa710687ebfa44",
+  "tools/cnrc_import.py": "0c8213c9d15c53a3",
+  "tools/crf_mapping.py": "d152ffff08dbe422",
+  "ui_theme.py": "e621c49e1a024dee",
+  "version.py": "080f9d754cfb4a30"
+ }
+}
